@@ -25,6 +25,7 @@
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
+            \"postcssConfig\": \"/workspace/postcss.config.js\",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
@@ -67,12 +68,15 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "firebase-ai-angular:build"
+          },
           "configurations": {
             "production": {
-              "buildTarget": "firebase-ai-angular:build:production"
+              "browserTarget": "firebase-ai-angular:build:production"
             },
             "development": {
-              "buildTarget": "firebase-ai-angular:build:development"
+              "browserTarget": "firebase-ai-angular:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -86,10 +90,10 @@
             "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
+            \"postcssConfig\": \"/workspace/postcss.config.js\",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
               }
             ],
             "styles": ["src/styles.scss"],
